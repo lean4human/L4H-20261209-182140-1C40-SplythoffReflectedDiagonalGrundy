@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty pile is represented by a zero coordinate. The position (0,0) is terminal and the empty follower mex is zero.",
+      "clause": "normal-play-natural-domain",
+      "conclusion": "The codomain and both pile arguments of grundy are ℕ, so the mathematical G is defined on the required domain.",
+      "definitions": "The recursive function grundy uses the mex of legal followers, which gives the Sprague–Grundy value for finite decreasing normal-play positions.",
+      "dependencies": "The complete following move and mex clauses define the recursive game and decrease the total pile size for its well-founded recursion.",
+      "hypotheses": "The source uses normal play and permits an empty pile. The natural type imposes precisely nonnegativity and imposes no positivity premise on a position.",
+      "nonvacuity": "Each pair of natural pile sizes is a valid input, including the terminal pair. No premise excludes any such input.",
+      "quantifiers": "The two pile sizes and every Grundy value are natural numbers, including zero, throughout the definitions.",
+      "scope_and_credit": "Fokkink and Rust section 1 page 2 specifies normal play and section 2 page 4 introduces the game. Section 9 page 16 explicitly includes zero in ℕ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero pile permits removal from a positive other pile but precludes an equal positive removal. Equal positive piles may both be emptied.",
+      "clause": "single-and-double-moves",
+      "conclusion": "The three disjuncts give every legal single and double follower in coordinate order.",
+      "definitions": "A strict decrease of exactly one coordinate is a positive single removal, and subtracting the same k from both coordinates is a double removal.",
+      "dependencies": "The natural-coordinate representation and strict decrease ensure follower coordinates stay within the original maximum and total size decreases.",
+      "hypotheses": "The bound k ≤ min p.1 p.2 ensures sufficient counters in both piles. The lower bound 1 ≤ k excludes a zero move.",
+      "nonvacuity": "At (1,0) there is the legal single to (0,0), and at (1,1) a legal double to (0,0), so both kinds of move are admitted.",
+      "quantifiers": "For every natural starting pair p and resulting pair q, the first two branches encode either single move and the existential k enumerates all equal positive removals.",
+      "scope_and_credit": "The rules are the Wythoff moves recalled in section 1 page 2 and retained as single and double moves in section 2 page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If m=0 the split branch is blocked. If M=m, q=(0,0) is already a double follower. If one resulting part is zero, its unordered position is the endpoint of the double move.",
+      "clause": "reflected-split-rule",
+      "conclusion": "The fourth disjunct encodes the split with q.1 + q.2 = M−m. For zero parts or M=m it only adds coordinate representations of ordinary double outcomes.",
+      "definitions": "With m the minimum and M the maximum, an equal removal of m leaves M−m counters and a split distributes that remainder into two piles.",
+      "dependencies": "All options decrease p.1+p.2. Swapping coordinates preserves the move relation up to swapping followers, so induction on total size preserves Grundy values and makes duplicate unordered followers harmless for mex.",
+      "hypotheses": "The condition 1 ≤ min p.1 p.2 requires a positive removal from both piles. The sum equality consumes exactly the remaining counters.",
+      "nonvacuity": "The paper example (4,7) to (1,2) satisfies m=4 and 1+2=3=7−4, exhibiting a genuine split with both resulting piles positive.",
+      "quantifiers": "For each natural pair p, every natural pair q satisfying the positive-smaller-pile and sum conditions is an admissible split follower.",
+      "scope_and_credit": "Section 2 page 4 defines the split and forbids splitting after a single-pile removal. Section 3 page 6 gives δ(a,b)=σ(a′,b′) for a split.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (0,0) all move branches fail, the follower value set is empty, and the range of size one contains 0, giving G(0,0)=0.",
+      "clause": "finite-followers-and-mex",
+      "conclusion": "The recursion computes mex of exactly the legal follower values. The least absent natural is within the tested finite range by the cardinality bound.",
+      "definitions": "followers filters the complete bounded square of coordinate pairs by move. mex chooses the least element of range(s.card+1) outside s.",
+      "dependencies": "The named local definitions and strict total-size decrease support the recursion. The target imports Mathlib finite-set and natural arithmetic infrastructure.",
+      "hypotheses": "Every legal target coordinate is at most the original maximum by each move clause. Each move strictly decreases the sum, and a set of s.card values cannot fill s.card+1 distinct naturals.",
+      "nonvacuity": "Finite follower sets exist even when a position has no moves. missingNonempty supplies the witness for the minimum, and moveDecreases gives a decreasing recursive argument.",
+      "quantifiers": "For every pair of natural pile sizes, grundy passes all distinct follower Grundy values to a mex on a finite set of naturals.",
+      "scope_and_credit": "The manuscript uses the standard Sprague–Grundy mex definition for the normal-play game in section 1 page 2, section 2 page 4 and section 9 pages 16–17. Section 3 page 6 also defines mex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pivot (0,d) satisfies both equations, and for d=0 the reflected segment is just (0,0) while the ordinary diagonal contains all equal piles.",
+      "clause": "reflected-diagonal-region",
+      "conclusion": "The conjunction and disjunction express membership of R_d exactly, retaining the full ray and the reflected segment in ordered coordinates.",
+      "definitions": "Fixing the pile difference gives y=x+d, and the queen ray reaches (0,d). Reflection along the boundary produces x+y=d on the nonnegative segment.",
+      "dependencies": "Section 3 relates difference to sum for a split. Symmetry follows from the invariant move rule and induction on pile sum, so taking ordered representatives preserves the values attained.",
+      "hypotheses": "The coordinates are interchangeable under the game rules, so selecting x ≤ y gives a representative of each unordered position on the ray or reflected segment.",
+      "nonvacuity": "Every natural offset has the member (0,d), and the ray also contains (x,x+d) for every natural x.",
+      "quantifiers": "For each natural offset d, candidate natural pairs are restricted by x ≤ y and satisfy at least one of the two branch equations.",
+      "scope_and_credit": "Section 9 printed pages 16–17 reports omissions on ordinary diagonals and the unproved coverage after adjoining the reflection. The region is the geometric interpretation of that remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifiers include d=0 and g=0. The overlapping pivot is harmless for existence. The source gives missing values for plain diagonals, and its section 3 losing-position partition covers g=0 on the union.",
+      "clause": "universal-value-coverage",
+      "conclusion": "The proposition asserts occurrence of every requested value g on every reflected diagonal union, with equality of Grundy values and no uniqueness condition.",
+      "definitions": "The region predicate R_d is the conjunction of the ordered-coordinate constraint and either branch equation, and grundy x y is the game value.",
+      "dependencies": "The claim uses only the locally defined game value and arithmetic of natural coordinates. The fixed row/column theorem settles a distinct quantified question and supplies no complete proof here.",
+      "hypotheses": "There are no additional hypotheses on d or g. The constraints on x and y are obligations of the existential witness.",
+      "nonvacuity": "The region is nonempty for every d and includes an infinite ordinary ray. The witness must actually attain g, which is a substantive additional requirement.",
+      "quantifiers": "The universal quantifiers range over all offsets d and all values g in ℕ. For each pair d,g there exist natural x and y.",
+      "scope_and_credit": "Fokkink and Rust section 9 page 17 says “To get all Sprague-Grundy values, one has to include the reflection of the diagonal. Again, we have no proof for that.” The partial value-zero result is credited to section 3 equation (5) and Lemma 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f953fb1b9e952f4bb33e3fe14f20610ae57aadadaf83ac2f2127b3e0967c9ad0",
+  "repository": "lean4human/L4H-20261209-182140-1C40-SplythoffReflectedDiagonalGrundy",
+  "reviewer_operation": "site-review-IJ87EB5BpeIwNyvERW_IhqXYkTsADg_0sk7QwhidCLU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source and Target account for the full question in section 9 of arXiv:1904.08339v2: the normal-play Splythoff rules from sections 1–2, the split relation of difference and sum in section 3, the complete finite set of followers, recursive Grundy value, reflected diagonal region and universal coverage quantified over all offsets and values. Each clause is anchored to exact frozen README and Lean text. Section 3 equation (5) and Lemma 2 settle value zero. The separate page 16 row and column uniqueness remark and section 10 questions have separate scopes.",
+  "source_digest": "85e1a89606121d825397d52a597c14a7787b62d9425b09d6437b6ec11fa32991",
+  "target_id": "proposition"
+}
