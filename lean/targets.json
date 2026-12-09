@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182140-1C40-SplythoffReflectedDiagonalGrundy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G(x,y)$ be the Sprague–Grundy value of normal-play Splythoff Nim with pile sizes $x,y\\in\\mathbb{N}_0$, where $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$. For an offset $d\\in\\mathbb{N}_0$, take the diagonal $y=x+d$ together with its reflected segment $x+y=d$. Since the piles are interchangeable, use representatives with $x\\le y$ and write $R_d=\\{(x,y)\\in\\mathbb{N}_0^2\\mid x\\le y\\ \\land\\ (y=x+d\\ \\lor\\ x+y=d)\\}$. For every $d,g\\in\\mathbb{N}_0$, does there exist a position $(x,y)\\in R_d$ with $G(x,y)=g$?",
+          "title": "Splythoff Nim Sprague–Grundy values on reflected diagonals",
+          "value": "The question asks whether adjoining the segment arising from a split restores coverage of every Sprague–Grundy value at each offset."
+        },
+        "zh": {
+          "statement": "设 $G(x,y)$ 为正常玩法下 Splythoff Nim 在两堆大小为 $x,y\\in\\mathbb{N}_0$ 时的 Sprague–Grundy 值，其中 $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$。给定偏移量 $d\\in\\mathbb{N}_0$，将对角线 $y=x+d$ 与其反射线段 $x+y=d$ 合在一起。由于两堆可交换，取满足 $x\\le y$ 的代表局面，记 $R_d=\\{(x,y)\\in\\mathbb{N}_0^2\\mid x\\le y\\ \\land\\ (y=x+d\\ \\lor\\ x+y=d)\\}$。对任意 $d,g\\in\\mathbb{N}_0$，是否存在局面 $(x,y)\\in R_d$ 使得 $G(x,y)=g$？",
+          "title": "Splythoff Nim 反射对角线上的 Sprague–Grundy 值",
+          "value": "这个问题询问，在每条固定偏移量的对角线上加入分堆走法所对应的反射线段后，是否能覆盖所有 Sprague–Grundy 值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robbert Fokkink",
+          "Dan Rust"
+        ],
+        "locator": "arXiv:1904.08339v2, §9, “Some further remarks on Splythoff Nim”, the paragraph spanning printed pp. 16–17, final two sentences on p. 17.",
+        "path": "README.md",
+        "prior_credit": "Fokkink and Rust pose the reflected-diagonal coverage question in §9. Their difference-and-sum partition for losing positions in §3 yields the case of Sprague–Grundy value zero.",
+        "revision": "7acf24507b38aec638695856c7ca2a3af7323e44",
+        "sha256": "85e1a89606121d825397d52a597c14a7787b62d9425b09d6437b6ec11fa32991"
+      },
+      "state": "preparing",
+      "target_digest": "b5508c82c9ace69db838bd42c4ad7ab4853a002c417e4dd3c37712b13d3a0e86"
+    }
+  }
 }
