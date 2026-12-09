@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G(x,y)$ be the Sprague–Grundy value of normal-play Splythoff Nim with pile sizes $x,y\\in\\mathbb{N}_0$, where $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$.",
+      "id": "normal-play-natural-domain",
+      "lean_fragment": "def SplythoffReflectedDiagonal.grundy (x y : ℕ) : ℕ := by",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A player may remove a positive number of counters from one pile or the same positive number from both piles.",
+      "id": "single-and-double-moves",
+      "lean_fragment": "  (q.1 < p.1 ∧ q.2 = p.2) ∨\n  (q.1 = p.1 ∧ q.2 < p.2) ∨\n  (∃ k, 1 ≤ k ∧ k ≤ min p.1 p.2 ∧ q = (p.1 - k, p.2 - k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If equal removal empties the smaller pile and leaves counters in the larger pile, the player may split the remainder into two piles as part of the move. In ordered coordinates, write $m=\\min(x,y)$ and $M=\\max(x,y)$. The split clause allows a resulting pair $(u,v)$ with $m>0$ and $u+v=M-m$. A part of size zero represents the same unordered option as the double removal of $m$ counters from each pile.",
+      "id": "reflected-split-rule",
+      "lean_fragment": "(1 ≤ min p.1 p.2 ∧ q.1 + q.2 = max p.1 p.2 - min p.1 p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$G$ is the least nonnegative integer absent from the Sprague–Grundy values of the legal options, so $G(0,0)=0$.",
+      "id": "finite-followers-and-mex",
+      "lean_fragment": "def SplythoffReflectedDiagonal.mex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (SplythoffReflectedDiagonal.missingNonempty s)\n\nnoncomputable def SplythoffReflectedDiagonal.grundy (x y : ℕ) : ℕ := by\n  classical\n  exact SplythoffReflectedDiagonal.mex (((SplythoffReflectedDiagonal.followers (x, y)).attach.toList.map\n    (fun q => SplythoffReflectedDiagonal.grundy q.val.1 q.val.2)).toFinset)\ntermination_by x + y\ndecreasing_by\n  classical\n  exact SplythoffReflectedDiagonal.moveDecreases (x, y) q.val ((Finset.mem_filter.mp q.property).2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an offset $d\\in\\mathbb{N}_0$, take the diagonal $y=x+d$ together with its reflected segment $x+y=d$. Since the piles are interchangeable, use representatives with $x\\le y$ and write $R_d=\\{(x,y)\\in\\mathbb{N}_0^2\\mid x\\le y\\ \\land\\ (y=x+d\\ \\lor\\ x+y=d)\\}$.",
+      "id": "reflected-diagonal-region",
+      "lean_fragment": "x ≤ y ∧ (y = x + d ∨ x + y = d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $d,g\\in\\mathbb{N}_0$, does there exist a position $(x,y)\\in R_d$ with $G(x,y)=g$?",
+      "id": "universal-value-coverage",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d g : ℕ, ∃ x y : ℕ,\n    x ≤ y ∧ (y = x + d ∨ x + y = d) ∧ SplythoffReflectedDiagonal.grundy x y = g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7acf24507b38aec638695856c7ca2a3af7323e44",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes that coverage question for all nonnegative offsets and values using the normal-play game, its complete finite follower sets and their recursive mex. The witness is an ordered representative on either part of the reflected diagonal.",
+      "credit": "Robbert Fokkink and Dan Rust proposed this question in A Modification of Wythoff Nim, arXiv:1904.08339v2, section 9 page 17. Their section 3 equation (5) and Lemma 2 yield the value-zero case. The registered TrureTuring row and column result addresses the separate observation on page 16.",
+      "motivation": "The ordinary diagonals of Splythoff Nim can omit Sprague–Grundy values. The authors ask whether adding the reflected segment associated with splitting restores coverage at every offset.",
+      "statement": "Let $G(x,y)$ be the Sprague–Grundy value of normal-play Splythoff Nim with pile sizes $x,y\\in\\mathbb{N}_0$, where $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$. For an offset $d\\in\\mathbb{N}_0$, take the diagonal $y=x+d$ together with its reflected segment $x+y=d$. Since the piles are interchangeable, use representatives with $x\\le y$ and write $R_d=\\{(x,y)\\in\\mathbb{N}_0^2\\mid x\\le y\\ \\land\\ (y=x+d\\ \\lor\\ x+y=d)\\}$. For every $d,g\\in\\mathbb{N}_0$, does there exist a position $(x,y)\\in R_d$ with $G(x,y)=g$?",
+      "title": "Splythoff Nim Sprague–Grundy values on reflected diagonals"
+    },
+    "zh": {
+      "contribution": "冻结命题以正常玩法、完整有限后继集和递归 mex 定义游戏值，对所有非负偏移量和游戏值要求存在一个位于对角线或反射线段上的有序代表局面。",
+      "credit": "Robbert Fokkink 和 Dan Rust 在 arXiv:1904.08339v2 第 9 节印刷第 17 页提出这一问题。第 3 节式 (5) 和引理 2 给出游戏值为零的情形。TrureTuring 已登记的行列结果对应第 16 页的独立提问。",
+      "motivation": "Splythoff Nim 的普通对角线可能缺少某些 Sprague–Grundy 值。作者询问加入分堆走法对应的反射线段后，每个偏移量能否覆盖所有值。",
+      "statement": "设 $G(x,y)$ 为正常玩法下 Splythoff Nim 在两堆大小为 $x,y\\in\\mathbb{N}_0$ 时的 Sprague–Grundy 值，其中 $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$。给定偏移量 $d\\in\\mathbb{N}_0$，将对角线 $y=x+d$ 与其反射线段 $x+y=d$ 合在一起。由于两堆可交换，取满足 $x\\le y$ 的代表局面，记 $R_d=\\{(x,y)\\in\\mathbb{N}_0^2\\mid x\\le y\\ \\land\\ (y=x+d\\ \\lor\\ x+y=d)\\}$。对任意 $d,g\\in\\mathbb{N}_0$，是否存在局面 $(x,y)\\in R_d$ 使得 $G(x,y)=g$？",
+      "title": "Splythoff Nim 反射对角线上的 Sprague–Grundy 值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182140-1C40-SplythoffReflectedDiagonalGrundy",
+  "review_scope": {
+    "boundary_cases": "Zero piles are admitted. A split from a zero smaller pile is excluded and degenerate split outcomes at zero remainder or a zero part duplicate unordered double followers. The pivot belongs to both branches and d=0 retains the equal-pile ray.",
+    "correspondence": {
+      "conclusion": "For every offset d and requested value g there exists an ordered pair at difference d or sum d whose Sprague–Grundy value is g. The target preserves this positive existential direction without imposing uniqueness.",
+      "correspondence": "The difference and sum equations match the ordinary queen ray and reflected segment given the split rule in sections 2–3. The final target exactly combines these clauses with the two universal and two existential natural quantifiers.",
+      "definitions": "The game has single, double and split moves from sections 1–3. The local followers filter includes every legal move since both resulting coordinates are bounded by the original maximum. The local recursive mex gives the normal-play Sprague–Grundy function.",
+      "hypotheses": "Every coordinate and requested value is nonnegative. Splitting requires positive removal from both piles and preserves the post-removal remainder as a sum. Ordered representatives use pile interchange symmetry, with no extra hypothesis on offsets or values.",
+      "reviewer": "site-review-IJ87EB5BpeIwNyvERW_IhqXYkTsADg_0sk7QwhidCLU",
+      "scope": "The full reflected-diagonal coverage question is open in the cited version. The zero-value case follows from the section 3 partition. Row and column uniqueness on page 16 is independently registered, as are the distinct section 10 questions.",
+      "source_statement": "In arXiv:1904.08339v2 section 9 pages 16–17 the authors say ordinary diagonals omit values and then ask about coverage when the queen diagonal is reflected. The frozen manuscript specifies the reflected region and asks the affirmative occurrence question."
+    },
+    "dependencies": "The move, followers, moveDecreases, missingNonempty, mex and grundy definitions are local to the frozen Target.lean and use its Mathlib imports. Pile swap preserves the legal moves and hence Grundy values by total-size induction. No team theorem is imported.",
+    "domains": "The pile pair, offset, requested value and resulting coordinates all range over ℕ. Natural subtraction in double and split rules is justified by the stated bounds and choice of minimum and maximum.",
+    "nonvacuity": "The game has well-founded decreasing moves and a mex for every finite follower set. Every offset gives the valid pair (0,d). The claimed occurrence is a separate mathematical requirement for every g.",
+    "preparer": "site-publication-7acf24507b38aec638695856c7ca2a3af7323e44",
+    "reviewer": "site-review-IJ87EB5BpeIwNyvERW_IhqXYkTsADg_0sk7QwhidCLU",
+    "source_sha256": "85e1a89606121d825397d52a597c14a7787b62d9425b09d6437b6ec11fa32991",
+    "target_digest": "b5508c82c9ace69db838bd42c4ad7ab4853a002c417e4dd3c37712b13d3a0e86"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robbert Fokkink",
+      "Dan Rust"
+    ],
+    "locator": "arXiv:1904.08339v2, §9, “Some further remarks on Splythoff Nim”, the paragraph spanning printed pp. 16–17, final two sentences on p. 17.",
+    "path": "README.md",
+    "prior_credit": "Fokkink and Rust pose the reflected-diagonal coverage question in §9. Their difference-and-sum partition for losing positions in §3 yields the case of Sprague–Grundy value zero.",
+    "revision": "7acf24507b38aec638695856c7ca2a3af7323e44",
+    "sha256": "85e1a89606121d825397d52a597c14a7787b62d9425b09d6437b6ec11fa32991"
+  },
+  "source_digest": "85e1a89606121d825397d52a597c14a7787b62d9425b09d6437b6ec11fa32991",
+  "sources": {
+    "README.md": {
+      "sha256": "85e1a89606121d825397d52a597c14a7787b62d9425b09d6437b6ec11fa32991"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.BigOperators.Group.List\nimport Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Tactic.SplitIfs\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\n\ndef SplythoffReflectedDiagonal.move (p q : ℕ × ℕ) : Prop :=\n  (q.1 < p.1 ∧ q.2 = p.2) ∨\n  (q.1 = p.1 ∧ q.2 < p.2) ∨\n  (∃ k, 1 ≤ k ∧ k ≤ min p.1 p.2 ∧ q = (p.1 - k, p.2 - k)) ∨\n  (1 ≤ min p.1 p.2 ∧ q.1 + q.2 = max p.1 p.2 - min p.1 p.2)\n\nnoncomputable def SplythoffReflectedDiagonal.followers (p : ℕ × ℕ) : Finset (ℕ × ℕ) := by\n  classical\n  let sizes := Finset.range (max p.1 p.2 + 1)\n  exact (sizes.product sizes).filter (SplythoffReflectedDiagonal.move p)\n\nprivate theorem SplythoffReflectedDiagonal.moveDecreases (p q : ℕ × ℕ)\n    (h : SplythoffReflectedDiagonal.move p q) : q.1 + q.2 < p.1 + p.2 := by\n  rcases h with h | h | h | h\n  · omega\n  · omega\n  · rcases h with ⟨k, hk, hkm, rfl⟩\n    omega\n  · omega\n\nprivate def SplythoffReflectedDiagonal.missingNonempty (s : Finset ℕ) :\n    (Finset.range (s.card + 1) \\ s).Nonempty := by\n  apply Finset.sdiff_nonempty.mpr\n  intro h\n  have := Finset.card_le_card h\n  simp only [Finset.card_range] at this\n  omega\n\ndef SplythoffReflectedDiagonal.mex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (SplythoffReflectedDiagonal.missingNonempty s)\n\nnoncomputable def SplythoffReflectedDiagonal.grundy (x y : ℕ) : ℕ := by\n  classical\n  exact SplythoffReflectedDiagonal.mex (((SplythoffReflectedDiagonal.followers (x, y)).attach.toList.map\n    (fun q => SplythoffReflectedDiagonal.grundy q.val.1 q.val.2)).toFinset)\ntermination_by x + y\ndecreasing_by\n  classical\n  exact SplythoffReflectedDiagonal.moveDecreases (x, y) q.val ((Finset.mem_filter.mp q.property).2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ d g : ℕ, ∃ x y : ℕ,\n    x ≤ y ∧ (y = x + d ∨ x + y = d) ∧ SplythoffReflectedDiagonal.grundy x y = g\n",
+    "state": "preparing",
+    "target_digest": "b5508c82c9ace69db838bd42c4ad7ab4853a002c417e4dd3c37712b13d3a0e86"
+  },
+  "target_id": "proposition"
+}

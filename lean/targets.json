@@ -24,6 +24,30 @@
           "value": "这个问题询问，在每条固定偏移量的对角线上加入分堆走法所对应的反射线段后，是否能覆盖所有 Sprague–Grundy 值。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero piles are admitted. A split from a zero smaller pile is excluded and degenerate split outcomes at zero remainder or a zero part duplicate unordered double followers. The pivot belongs to both branches and d=0 retains the equal-pile ray.",
+        "correspondence": {
+          "conclusion": "For every offset d and requested value g there exists an ordered pair at difference d or sum d whose Sprague–Grundy value is g. The target preserves this positive existential direction without imposing uniqueness.",
+          "correspondence": "The difference and sum equations match the ordinary queen ray and reflected segment given the split rule in sections 2–3. The final target exactly combines these clauses with the two universal and two existential natural quantifiers.",
+          "definitions": "The game has single, double and split moves from sections 1–3. The local followers filter includes every legal move since both resulting coordinates are bounded by the original maximum. The local recursive mex gives the normal-play Sprague–Grundy function.",
+          "hypotheses": "Every coordinate and requested value is nonnegative. Splitting requires positive removal from both piles and preserves the post-removal remainder as a sum. Ordered representatives use pile interchange symmetry, with no extra hypothesis on offsets or values.",
+          "reviewer": "site-review-IJ87EB5BpeIwNyvERW_IhqXYkTsADg_0sk7QwhidCLU",
+          "scope": "The full reflected-diagonal coverage question is open in the cited version. The zero-value case follows from the section 3 partition. Row and column uniqueness on page 16 is independently registered, as are the distinct section 10 questions.",
+          "source_statement": "In arXiv:1904.08339v2 section 9 pages 16–17 the authors say ordinary diagonals omit values and then ask about coverage when the queen diagonal is reflected. The frozen manuscript specifies the reflected region and asks the affirmative occurrence question."
+        },
+        "dependencies": "The move, followers, moveDecreases, missingNonempty, mex and grundy definitions are local to the frozen Target.lean and use its Mathlib imports. Pile swap preserves the legal moves and hence Grundy values by total-size induction. No team theorem is imported.",
+        "domains": "The pile pair, offset, requested value and resulting coordinates all range over ℕ. Natural subtraction in double and split rules is justified by the stated bounds and choice of minimum and maximum.",
+        "evidence": {
+          "audit_sha256": "49396989407dd9e8cdd09e877ee76407a2d2c95a8c213052d57acac82c94a1a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f953fb1b9e952f4bb33e3fe14f20610ae57aadadaf83ac2f2127b3e0967c9ad0"
+        },
+        "nonvacuity": "The game has well-founded decreasing moves and a mex for every finite follower set. Every offset gives the valid pair (0,d). The claimed occurrence is a separate mathematical requirement for every g.",
+        "preparer": "site-publication-7acf24507b38aec638695856c7ca2a3af7323e44",
+        "reviewer": "site-review-IJ87EB5BpeIwNyvERW_IhqXYkTsADg_0sk7QwhidCLU",
+        "source_sha256": "85e1a89606121d825397d52a597c14a7787b62d9425b09d6437b6ec11fa32991",
+        "target_digest": "b5508c82c9ace69db838bd42c4ad7ab4853a002c417e4dd3c37712b13d3a0e86"
+      },
       "source": {
         "authors": [
           "Robbert Fokkink",
@@ -35,7 +59,7 @@
         "revision": "7acf24507b38aec638695856c7ca2a3af7323e44",
         "sha256": "85e1a89606121d825397d52a597c14a7787b62d9425b09d6437b6ec11fa32991"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b5508c82c9ace69db838bd42c4ad7ab4853a002c417e4dd3c37712b13d3a0e86"
     }
   }
